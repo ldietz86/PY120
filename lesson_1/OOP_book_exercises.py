@@ -70,7 +70,7 @@ class Car:
     
     def accelerate(self):
         self.speed += 1
-        print(f'{self.model} is accelerating.')
+        print(f'{self.model} is speeding up.')
     
     def brake(self):
         self.speed -= 1
@@ -79,20 +79,83 @@ class Car:
     def current_speed(self):
         print(f'Current speed: {self.speed}')
 
-car1 = Car('Toyota Echo', '2000', 'red')
+car1 = Car('Toyota Echo', 2000, 'red')
+car1.turn_on()  
 car1.accelerate()
 car1.current_speed()
-car1.brake()
+car1.brake()  
 car1.current_speed()
 car1.turn_off()
 
-# Toyota Echo is accelerating.
+# Output:
+# Engine is on.
+# Toyota Echo is speeding up.
 # Current speed: 1
 # Toyota Echo is slowing down.
 # Current speed: 0
 # Engine has been turned off.
 
 # 2
+class Car:
+    def __init__(self, model, model_year, color):
+        self._model = model
+        self._model_year = model_year
+        self.color = color
+        self.speed = 0
+
+    def turn_on(self):
+        print('Engine is on.')
+
+    def turn_off(self):
+        self.speed = 0
+        print('Engine has been turned off.')
+    
+    def accelerate(self, n):
+        self.speed += n
+        print(f'{self.model} accelerated {n} km/h.')
+    
+    def brake(self, n):
+        self.speed -= n
+        print(f'{self.model} decelerated {n} km/h.')
+
+    def get_current_speed(self):
+        print(f'Current speed: {self.speed} km/h.')
+
+    @property
+    def color(self):
+        return self._color
+
+    @color.setter
+    def color(self, new_color):
+        if not isinstance(new_color, str):
+            raise TypeError('Color must be a string')
+        self._color = new_color
+
+    @property
+    def model(self):
+        return self._model
+    
+    @property
+    def year(self):
+        return self._model_year
+
+car1 = Car('Toyota Echo', 2000, 'red')
+
+print(car1.color)
+
+car1.color = 'blue'
+print(car1.color)
+
+print(car1.model)
+print(car1.year)
+
+# Output:
+# red
+# blue
+# Toyota Echo
+# 2000
+
+car1.set_color(123) # TypeError: Color must be a string
 
 # 3
 
