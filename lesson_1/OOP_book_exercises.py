@@ -155,13 +155,130 @@ print(car1.year)
 # Toyota Echo
 # 2000
 
-car1.set_color(123) # TypeError: Color must be a string
+car1.color = 123 # TypeError: Color must be a string
 
 # 3
+class Car:
+    def __init__(self, model, model_year, color):
+        self._model = model
+        self._model_year = model_year
+        self._color = color
+        self.speed = 0
+
+    def turn_on(self):
+        print('Engine is on.')
+
+    def turn_off(self):
+        self.speed = 0
+        print('Engine has been turned off.')
+    
+    def accelerate(self, n):
+        self.speed += n
+        print(f'{self.model} accelerated {n} km/h.')
+    
+    def brake(self, n):
+        self.speed -= n
+        print(f'{self.model} decelerated {n} km/h.')
+
+    def get_current_speed(self):
+        print(f'Current speed: {self.speed} km/h.')
+
+    def change_color(self, color):
+        if not isinstance(color, str):
+            raise TypeError('Color must be a string')
+        self._color = color
+        print(f'Your {self.model} is now {color}!')
+
+    @property
+    def color(self):
+        return self._color  
+
+    @property
+    def model(self):
+        return self._model
+    
+    @property
+    def year(self):
+        return self._model_year
+
+car1 = Car('Toyota Echo', 2000, 'red')
+car1.change_color('silver')
+# Your Toyota Echo is now silver!
 
 # 4
+class Car:
+    def __init__(self, model, model_year, color):
+        self._model = model
+        self._model_year = model_year
+        self._color = color
+        self.speed = 0
+
+    def turn_on(self):
+        print('Engine is on.')
+
+    def turn_off(self):
+        self.speed = 0
+        print('Engine has been turned off.')
+    
+    def accelerate(self, n):
+        self.speed += n
+        print(f'{self.model} accelerated {n} km/h.')
+    
+    def brake(self, n):
+        self.speed -= n
+        print(f'{self.model} decelerated {n} km/h.')
+    
+    def get_current_speed(self):
+        print(f'Current speed: {self.speed} km/h.')
+
+    def change_color(self, color):
+        if not isinstance(color, str):
+            raise TypeError('Color must be a string.')
+        self._color = color
+        print(f'Your {self.model} is now {color}!')
+
+    @property
+    def color(self):
+        return self._color  
+
+    @property
+    def model(self):
+        return self._model
+    
+    @property
+    def year(self):
+        return self._model_year
+
+    @classmethod
+    def calculate_gas_mileage(cls, distance, gallons):
+        print(f'{(distance / gallons):.2f} miles per gallon.')
+
+Car.calculate_gas_mileage(217, 6)
+# 36.17 miles per gallon.
 
 # 5 
+class Person:
+    def __init__(self, first_name, last_name):
+        self.name = (first_name, last_name)
+
+    @property
+    def name(self):
+        return f'{self._first_name.capitalize()} {self._last_name.capitalize()}'
+
+    @name.setter
+    def name(self, names):
+        if not isinstance(names, tuple) or len(names) != 2:
+            raise ValueError('Tuple must contain two elements.')
+
+        first, last = names
+        if not isinstance(first, str) or not isinstance(last, str):
+            raise TypeError ('First and last names must be strings.')
+
+        if first.isalpha() and last.isalpha():
+            self._first_name = first
+            self._last_name = last
+        else:
+            raise ValueError('Name must be alphabetic.')
 
 # Use the following code snippets to test your class. Since some tests cause exceptions, we've broken them into separate snippets.
 # Test snippet 1:
@@ -183,3 +300,5 @@ friend = Person('Lynn', 'Blake')
 print(friend.name)             # Lynn Blake
 friend.name = ('Lynn', 'Blake-John')
 # ValueError: Name must be alphabetic.
+
+# 6
