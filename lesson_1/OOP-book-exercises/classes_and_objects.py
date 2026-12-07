@@ -1,6 +1,4 @@
 """
-Classes and Objects
-
 1. Create a Car class that meets these requirements:
 
     Each Car object should have a model, model year, and color provided at instantiation time.
