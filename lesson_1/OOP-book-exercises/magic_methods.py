@@ -67,11 +67,33 @@ print(abs(v1))      # 13.0
 class Candidate:
     def __init__(self, name):
         self.name = name
+        self.votes = 0
+        
+    def __iadd__(self, other):
+        if not isinstance(other, int):
+            return NotImplemented
+        
+        self.votes += other
+        return self
 
 class Election:
     def __init__(self, candidates):
-        self.candidates = candidates
-
+        self.candidates = candidates 
+        
+    def results(self):
+        total_votes = 0
+        most_votes = 0
+        winning_candidate = ''
+        
+        for candidate in self.candidates:
+            print(f'{candidate.name}: {candidate.votes} votes')
+            total_votes += candidate.votes
+            if candidate.votes > most_votes:
+                most_votes = candidate.votes
+                winning_candidate = candidate.name
+        print()
+        print(f'{winning_candidate} won: {(most_votes / total_votes) * 100}% of votes')
+        
 mike_jones = Candidate('Mike Jones')
 susan_dore = Candidate('Susan Dore')
 kim_waters = Candidate('Kim Waters')
@@ -98,12 +120,3 @@ for candidate in votes:
 
 election = Election(candidates)
 election.results()
-
-"""
-Output:
-Mike Jones: 3 votes
-Susan Dore: 4 votes
-Kim Waters: 1 votes
-
-Susan Dore won: 50.0% of votes
-"""
