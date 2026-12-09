@@ -83,26 +83,27 @@ print(Boat.mro()) # [<class '__main__.Boat'>, <class '__main__.Vehicle'>, <class
 print(Vehicle.mro()) # [<class '__main__.Vehicle'>, <class 'object'>]
 
 # 5. Refactor the Car and Truck classes below to use inheritance for as much behaviour as possible: 
-class Car:
-
+class Vehicle:
+    
     def __init__(self, fuel_capacity, mpg):
         self.capacity = fuel_capacity
         self.mpg = mpg
 
     def max_range_in_miles(self):
         return self.capacity * self.mpg
+
+class Car(Vehicle):
+
+    def __init__(self, fuel_capacity, mpg):
+        super().__init__(fuel_capacity, mpg)
 
     def family_drive(self):
         print('Taking the family for a drive')
 
-class Truck:
+class Truck(Vehicle):
 
     def __init__(self, fuel_capacity, mpg):
-        self.capacity = fuel_capacity
-        self.mpg = mpg
-
-    def max_range_in_miles(self):
-        return self.capacity * self.mpg
+        super().__init__(fuel_capacity, mpg)
 
     def hookup_trailer(self):
         print('Hooking up trailer')
