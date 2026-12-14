@@ -13,11 +13,7 @@ class Person:
     def __init__(self, name):
         name_lst = name.split()
         self.first_name = name_lst[0]
-
-        if len(name_lst) > 1:
-            self.last_name = name_lst[1]
-        else:
-            self.last_name = ''
+        self.last_name = name_lst[1] if len(name_lst) > 1 else ''
 
     @property
     def name(self):
@@ -60,10 +56,7 @@ class Person:
         name_lst = name.split()
 
         self.first_name = name_lst[0]
-        if len(name_lst) > 1:
-            self.last_name = name_lst[1]
-        else:
-            self.last_name = ''
+        self.last_name = name_lst[1] if len(name_lst) > 1 else ''
         
 bob = Person('Robert')
 print(bob.name)             # Robert
@@ -93,7 +86,6 @@ print(f"The person's name is: {bob}")
 # The person's name is: <object's location in memory>
 # The person's name is: <__main__.Person object at 0x1112371d0>
 
-# 6. 
 class Person:
     def __init__(self, name):
         self.name = name
@@ -113,4 +105,4 @@ class Person:
         return self.name
 
 bob = Person('Robert Smith')
-print(f"The person's name is: {bob}") # The person's name is Robert Smith
+print(f"The person's name is: {bob}") # The person's name is: Robert Smith
