@@ -54,7 +54,7 @@ class Vehicle:
 
     @classmethod
     def vehicles(cls):
-        return Vehicle.vehicle_count
+        return cls.vehicle_count
 
 class Car(SignalMixin, Vehicle):
     pass
