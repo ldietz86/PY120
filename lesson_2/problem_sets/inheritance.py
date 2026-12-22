@@ -57,7 +57,9 @@ mima.fetch() # AttributeError: : 'Cat' object has no attribute 'fetch'
 #            /
 #         Bulldog
 
-# 4. The MRO for Bulldog is: Bulldog -> Dog -> Pet -> object or 
+# 4. 
+# The MRO for Bulldog is: Bulldog -> Dog -> Pet -> object
 # The MRO for Cat is: Cat -> Pet -> Object
+
 print(Bulldog.mro()) # [<class '__main__.Bulldog'>, <class '__main__.Dog'>, <class '__main__.Pet'>, <class 'object'>]
 print(Cat.mro()) # [<class '__main__.Cat'>, <class '__main__.Pet'>, <class 'object'>]
