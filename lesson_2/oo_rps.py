@@ -1,12 +1,12 @@
 """
 Approach to OOP
+
 The classical approach to object-oriented programming is:
 
 Write a textual description of the problem or exercise.
 Extract the major nouns and verbs from the description.
 Organize and associate the verbs with the nouns.
 The nouns are the classes and the verbs are the behaviors or methods.
-
 
 User chooses rock, paper or scissors.
 Computer chooses rock, paper or scissors.
