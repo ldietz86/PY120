@@ -24,13 +24,16 @@ class Player:
 
     def __init__(self):
         self.score = 0
+
+class Human(Player):
+    def __init__(self):
         self.name = "Player"
 
     def choose(self):
         while True:
-            user_choice = (input(f"Please choose your move {self.CHOICES}: ")).lower().strip()
+            user_choice = input(f"Please choose your move {self.CHOICES}: ").lower().strip()
             if user_choice not in self.CHOICES:
-                print("Invalid option.")
+                print("Invalid option. Please try again.")
                 continue
             print(f"{self.name} chose: {user_choice}")
             return user_choice
