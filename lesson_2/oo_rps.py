@@ -1,21 +1,4 @@
-"""
-Approach to OOP
-
-The classical approach to object-oriented programming is:
-
-Write a textual description of the problem or exercise.
-Extract the major nouns and verbs from the description.
-Organize and associate the verbs with the nouns.
-The nouns are the classes and the verbs are the behaviors or methods.
-
-Player chooses rock, paper or scissors.
-Computer chooses rock, paper or scissors.
- -> paper wraps rock
- -> scissors cut paper
- -> rock smashes scissors
-Determine and display winner.
-Tie = user and computer both choose same move.
-"""
+# Rock Paper Scissors Game
 
 import random
 
@@ -27,6 +10,7 @@ class Player:
 
 class Human(Player):
     def __init__(self):
+        super().__init__()
         self.name = "Player"
 
     def choose(self):
@@ -35,7 +19,6 @@ class Human(Player):
             if user_choice not in self.CHOICES:
                 print("Invalid option. Please try again.")
                 continue
-            print(f"{self.name} chose: {user_choice}")
             return user_choice
 
 class Computer(Player):
@@ -45,34 +28,41 @@ class Computer(Player):
 
     def choose(self):
         choice = random.choice(self.CHOICES)
-        print(f"{self.name} chose: {choice}")
         return choice
         
-# class Move:
-#     def __init__(self):
-#         pass
+class RPSGame:
+    def __init__(self):
+        self._player = Human()
+        self._computer = Computer()
 
-# class Rule:
-#     def __init__(self):
-#         pass
+    def _display_welcome_message(self):
+        print("Welcome to Rock Paper Scissors!")
 
-#     def compare(self, move1, move2):
-#         pass
+    def _display_goodbye_message(self):
+        print("Thanks for playing Rock Paper Scissors!")
 
-# class RPSGame:
-#     def __init__(self):
-#         self._human = Player()
-#         self._computer = Player()
-    
-#     def _display_welcome_message(self):
-#         print("Welcome to Rock Paper Scissors!")
+    def _display_winner(self):
+        player_choice = self._player.choose()
+        computer_choice = self._computer.choose()
 
-#     def _display_goodbye_message(self):
-#         print("Thanks for playing Rock Paper Scissors!")
+        print(f"You chose: {player_choice}")
+        print(f"Computer chose: {computer_choice}")
 
-#     def play(self):
-#         self._display_welcome_message()
-#         self._human.choose()
-#         self._computer.choose()
-#         display_winner()
-#         self._display_goodbye_message()
+        if computer_choice == player_choice:
+            print("It's a tie!")
+            return
+
+        if ((computer_choice == "rock" and player_choice == "scissors") or
+            (computer_choice == "paper" and player_choice == "rock") or
+            (computer_choice == "scissors" and player_choice == "paper")):
+                print("Computer wins!")
+        else:
+                print("You win!")
+
+    def play(self):
+        self._display_welcome_message()
+        self._display_winner()
+        self._display_goodbye_message()
+
+game = RPSGame()
+game.play()
