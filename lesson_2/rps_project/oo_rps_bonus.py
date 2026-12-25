@@ -3,7 +3,7 @@
 import random
 
 class Player:
-    CHOICES = ("rock", "paper", "scissors")
+    CHOICES = ("rock", "paper", "scissors", "lizard", "spock")
 
     def __init__(self, name):
         self.name = name
@@ -22,11 +22,29 @@ class Human(Player):
 
     def choose(self):
         while True:
-            user_choice = input(f"Please choose your move {self.CHOICES}: ").lower().strip()
-            if user_choice in self.CHOICES:
-                self.move = user_choice
-                break
-            print("Invalid option. Please try again.")
+            user_choice = input(f"Please choose your move: rock (r), paper (p), scissors (s), lizard (l), or spock (sp): ").lower().strip()
+            
+            match user_choice:
+                case "r":
+                    self.move = "rock"
+                    return
+                case "p":
+                    self.move = "paper"
+                    return
+                case "s":
+                    self.move = "scissors"
+                    return
+                case "l":
+                    self.move = "lizard"
+                    return
+                case "sp":
+                    self.move = "spock"
+                    return
+                case "rock" | "paper" | "scissors" | "lizard" | "spock":
+                    self.move = user_choice
+                    return
+                case _:
+                    print("Invalid choice. Please try again.")
 
 class Computer(Player):
     def __init__(self):
@@ -37,6 +55,14 @@ class Computer(Player):
         
 class RPSGame:
     WINNING_SCORE = 5
+
+    WINNING_COMBOS = {
+        "rock": ["scissors", "lizard"],
+        "paper": ["rock", "spock"],
+        "scissors": ["paper", "lizard"],
+        "lizard": ["paper", "spock"],
+        "spock": ["scissors", "rock"]
+    }
 
     def __init__(self):
         self._player = Human()
@@ -59,14 +85,12 @@ class RPSGame:
             print("It's a tie!")
             return
 
-        if ((computer_choice == "rock" and player_choice == "scissors") or
-            (computer_choice == "paper" and player_choice == "rock") or
-            (computer_choice == "scissors" and player_choice == "paper")):
-                print(f"{self._computer.name} won this round!")
-                self._computer.increment_score()
+        if computer_choice in self.WINNING_COMBOS[player_choice]:
+            print(f"{self._player.name} won this round!")
+            self._player.increment_score()
         else:
-                print(f"{self._player.name} won this round!")
-                self._player.increment_score()
+            print(f"{self._computer.name} won this round!")
+            self._computer.increment_score()
 
     def _play_again(self):
         answer = input("Would you like to play again? (y/n): ").lower().strip()
