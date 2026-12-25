@@ -8,11 +8,10 @@ class Player:
     def __init__(self, name):
         self.name = name
         self.move = None
-        self.score = 0
 
 class Human(Player):
     def __init__(self):
-        super().__init__("Player")
+        super().__init__("Player 1")
 
     def choose(self):
         while True:
@@ -24,7 +23,7 @@ class Human(Player):
 
 class Computer(Player):
     def __init__(self):
-         super().__init__("Computer")
+         super().__init__("R2-D2")
 
     def choose(self):
         self.move = random.choice(self.CHOICES)
