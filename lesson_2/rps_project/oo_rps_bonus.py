@@ -91,15 +91,13 @@ class RPSGame:
             self._player.reset_score()
             self._computer.reset_score()
 
-            while True:
+            while not self._is_match_over():
                 self._player.choose()
                 self._computer.choose()
                 self._display_winner()
                 self._display_current_score()
 
-                if self._is_match_over():
-                    print(f"{self._determine_winner()} won!")
-                    break
+            print(f"{self._determine_winner()} won the game!")
 
             if not self._play_again():
                 break
